@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unfurl for parents — what it does, what it doesn't, and where the data lives</title>
+<meta name="description" content="A plain-English page for parents: what Unfurl is, what it is not, what happens to your daughter's data, and how to talk to her about it.">
+<meta name="theme-color" content="#5C50B9">
+<link rel="canonical" href="https://unfurl-app.vercel.app/parents.html">
+<link rel="icon" href="blobby.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unfurl for parents">
+<meta property="og:description" content="What it does, what it doesn't, and where the data lives — in plain English.">
+<meta property="og:image" content="https://unfurl-app.vercel.app/blobby.png">
+<style>
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/XRXV3I6Li01BKofINeaB.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/XRXV3I6Li01BKofINeaB.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/XRXV3I6Li01BKofINeaB.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/XRXV3I6Li01BKofINeaB.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/XRXV3I6Li01BKofINeaB.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+</style>
+<style>
+  :root{
+    --cream:#FBF9F4;--card:#FFFFFF;--violet:#5C50B9;--violet-deep:#3B338F;
+    --peach:#FFDEC2;--sage:#A2CDB0;--ink:#201D30;--muted:#6B677E;--line:#E3E2E9;--radius:36px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--ink);font-family:'Nunito',ui-sans-serif,system-ui,sans-serif;
+       line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  a{color:var(--violet)}
+  h1,h2,h3{letter-spacing:-.025em;line-height:1.15;font-weight:800}
+  h1{font-size:clamp(30px,4.6vw,46px);margin:44px 0 16px}
+  h2{font-size:clamp(22px,2.6vw,27px);margin:46px 0 12px}
+  h3{font-size:17px;margin:22px 0 6px}
+  p,li{font-size:16.5px;color:#2A2440}
+  .lede{font-size:19px;color:var(--muted);margin-bottom:30px}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,249,244,.88);backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line)}
+  .navin{display:flex;align-items:center;justify-content:space-between;gap:16px;
+         max-width:1120px;margin:0 auto;padding:13px 22px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;
+        letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+  .logo img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(60,40,90,.18))}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--violet);color:#fff;
+       text-decoration:none;font-weight:800;padding:13px 24px;border-radius:var(--radius);font-size:15px;
+       transition:background .16s ease}
+  .btn:hover{background:var(--violet-deep)}
+  .btn.ghost{background:#fff;color:var(--violet);border:2px solid var(--line)}
+  .btn.ghost:hover{border-color:rgba(92,80,185,.4);background:#fff}
+
+  .hero{position:relative;overflow:hidden;padding-bottom:6px}
+  .hero::before{content:"";position:absolute;right:-14%;top:-40%;width:620px;height:620px;
+    background:radial-gradient(circle,rgba(255,222,194,.8),transparent 64%);pointer-events:none}
+  .heroin{position:relative;display:flex;gap:26px;align-items:center;margin-top:34px}
+  .heroin img{width:132px;flex:0 0 132px;filter:drop-shadow(0 16px 28px rgba(92,80,185,.22))}
+  .eyebrow{display:inline-block;background:rgba(92,80,185,.10);border:1px solid rgba(92,80,185,.20);
+    color:var(--violet);border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:900;
+    letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;margin:20px 0;
+       box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .box.warn{background:#FFF6F2;border-color:#F6D5C4}
+  .box.warn p,.box.warn li{color:#6B4A38}
+  .box h3{margin-top:0}
+  ul{padding-left:20px}
+  li{margin:9px 0}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px;background:#fff;
+        border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#F6F3FB;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:800;width:34%}
+
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:38px 0 20px}
+  .tick{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:rgba(162,205,176,.35);
+        display:inline-grid;place-items:center;color:#2F6B44;font-size:12px;font-weight:900;
+        margin-right:9px;vertical-align:-3px}
+  .cross{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:rgba(226,58,58,.12);
+         display:inline-grid;place-items:center;color:#B32828;font-size:11px;font-weight:900;
+         margin-right:9px;vertical-align:-3px}
+
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 56px;font-size:14.5px;color:var(--muted)}
+  .crisis{padding:20px 24px;background:rgba(226,58,58,.07);border:1px solid rgba(226,58,58,.22);
+    border-radius:22px;font-size:14.5px;color:#8A2B2B;font-weight:600;margin-bottom:24px}
+  .crisis b{color:#6E1F1F}
+  @media (max-width:600px){
+    .heroin{flex-direction:column;align-items:flex-start;gap:18px}
+    .heroin img{width:104px;flex:0 0 104px}
+    td:first-child{width:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="index.html"><img src="blobby.png" alt="Unfurl">Unfurl</a>
+    <a class="btn" href="https://unfurl-app.vercel.app/register">Open Unfurl — free</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="heroin">
+      <img src="blobby.png" alt="Blobby, the Unfurl mascot">
+      <div>
+        <span class="eyebrow">For parents</span>
+        <h1>What it does, what it doesn't, and where the data lives</h1>
+        <p class="lede">In plain English, without the marketing. If anything here doesn't match what you see in the app, email <a href="mailto:unfurl-app@gmail.com">unfurl-app@gmail.com</a> and it will be fixed.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>What Unfurl is</h2>
+  <p>A free, private webapp for girls 13+. It's a private place to notice how you feel, write things down, and learn the practical stuff that school doesn't cover — friendships, boundaries, bodies, confidence.</p>
+  <p>There's a small character called Blobby who notices things and doesn't lecture. That's the whole personality of the app.</p>
+
+  <h2>What Unfurl is not</h2>
+  <div class="box warn">
+    <h3>This matters more than anything else on the page</h3>
+    <ul>
+      <li><b>It is not therapy.</b> It is not medical advice and it does not diagnose anything.</li>
+      <li><b>It is not an emergency service.</b> If your daughter is in crisis, contact a trusted adult, your local emergency number, or find a helpline at <a href="https://findahelpline.com">findahelpline.com</a>.</li>
+      <li><b>It has not been through a clinical trial.</b> It is grounded in published research and it names its sources, but we will not claim clinical validation, because we don't have it.</li>
+    </ul>
+  </div>
+  <p>Those limits are stated on the app's front page and in the app itself, not buried in a footnote. If an app about feelings won't tell you what it isn't, that tells you something about how it plans to talk to your daughter.</p>
+
+  <h2>The privacy promise, and what backs it up</h2>
+  <table>
+    <thead><tr><th>Promise</th><th>What it means in practice</th></tr></thead>
+    <tbody>
+      <tr><td>You can&rsquo;t read her entries</td><td>No parent account, no admin view, no "family link". An app you can read is an app she won't write the truth in — and then it's a notebook you paid for.</td></tr>
+      <tr><td>No AI reads her entries</td><td>Journals are not used to train anything and no model reads them. Not to personalise, not to improve the product.</td></tr>
+      <tr><td>Burn It is never saved</td><td>She writes the thing she can't say out loud, reads it once, and it's discarded. There is no stored copy and no recently-deleted folder. The vent box works the same way.</td></tr>
+      <tr><td>No ads, no tracking cookies</td><td>No advertising partners, no behavioural profiling, no tracking cookies following her out of the app.</td></tr>
+      <tr><td>She controls the data</td><td>She can download everything or delete everything herself, from Settings, without emailing support or asking permission.</td></tr>
+      <tr><td>It's free</td><td>No card, no trial, no premium tier. There is nothing to buy, so there is nothing being withheld from her.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Where the data actually lives</h2>
+  <p>Entries are stored on servers in <b>Sydney, Australia</b>, hosted by <b>Supabase</b>. The site is served by <b>Vercel</b>. Sign-in can use <b>Google</b>. Email (for password resets) uses <b>Resend</b>. Those are the only processors involved, and they are listed on the <a href="https://unfurl-app.vercel.app/privacy">privacy page</a> too.</p>
+
+  <h2>What there is in the app</h2>
+  <ul>
+    <li><b>Mind</b> — a mood check-in that uses words rather than sliders, a journal, Burn It, and a calm toolkit.</li>
+    <li><b>Talk</b> — a vent box that saves nothing, and a crisis toolkit with real helpline numbers.</li>
+    <li><b>Body</b> — cycle, movement and nutrition education written without diet culture. No calorie counts, no before-and-after.</li>
+    <li><b>Grow</b> — short lessons on friendships, boundaries and confidence, written plainly.</li>
+    <li><b>Games</b> — small distractions that aren't a feed.</li>
+    <li><b>Me</b> — progress, settings, data download and deletion.</li>
+  </ul>
+
+  <h2>Things to check on any app she wants to use — ours included</h2>
+  <div class="box">
+    <h3>Six questions worth asking</h3>
+    <ul>
+      <li><span class="tick">✓</span> Does it say plainly what it is <b>not</b>, on its own front page?</li>
+      <li><span class="tick">✓</span> Can you, the parent, read her entries? <em>(It should be no.)</em></li>
+      <li><span class="tick">✓</span> Is there advertising or tracking? <em>(For minors, the answer should be none at all.)</em></li>
+      <li><span class="tick">✓</span> Can she delete everything herself, without asking?</li>
+      <li><span class="tick">✓</span> Does it push streaks and guilt? <em>(Unfurl deliberately has none — the weeks she needs it most are the weeks she'd break them.)</em></li>
+      <li><span class="tick">✓</span> Is there a crisis path if things get serious?</li>
+    </ul>
+  </div>
+
+  <h2>How to talk to her about it</h2>
+  <p>The honest answer: privacy here is not a loophole, it's the feature. So the useful move isn't to read her journal — it's to make it easy to talk.</p>
+  <div class="box">
+    <ul>
+      <li><b>"I'm not going to read it. I'd just like to know it exists."</b> — names the boundary before she has to defend it.</li>
+      <li><b>"Can I ask you something and you don't have to answer?"</b> — gives her a way out, which is usually what makes her answer.</li>
+      <li><b>"If it's ever more than a bad day, is there an adult you'd actually go to?"</b> — practical, not interrogative.</li>
+    </ul>
+    <p style="margin-top:12px;color:var(--muted);font-size:15px">Avoid: "show me", "I'll check it later", or installing it on her behalf. Each of those turns the app into surveillance, and she'll stop writing in it.</p>
+  </div>
+
+  <div class="cta">
+    <a class="btn" href="https://unfurl-app.vercel.app/register">See the app</a>
+    <a class="btn ghost" href="index.html">Back to the main page</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="crisis">
+      <b>If someone is in crisis right now:</b> Unfurl is not an emergency service. Contact a trusted adult, your local emergency number, or find a helpline for your country at <a href="https://findahelpline.com">findahelpline.com</a>.
+    </div>
+    <p>© <span id="yr">2026</span> Unfurl · <a href="index.html">Home</a> · <a href="https://unfurl-app.vercel.app/privacy">Privacy</a> · <a href="https://unfurl-app.vercel.app/terms">Terms</a> · <a href="mailto:unfurl-app@gmail.com">unfurl-app@gmail.com</a></p>
+    <p style="margin-top:10px;font-size:13px">Not therapy, not a diagnosis, and not a crisis service.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
